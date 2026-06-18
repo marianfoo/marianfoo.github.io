@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redirecting…</title>
+  <script>
+    // Trampoline: legacy ARC-1 project-pages links forward to the new docs domain.
+    //   marianfoo.github.io/arc-1/<path>  ->  docs.arc-1-mcp.com/<path>   (path + query + hash preserved)
+    // Scoped to /arc-1/ only, so other 404s on this site are unaffected.
+    (function () {
+      var p = location.pathname;
+      if (p === '/arc-1' || p.indexOf('/arc-1/') === 0) {
+        var rest = p.replace(/^\/arc-1/, '') || '/';
+        location.replace('https://docs.arc-1-mcp.com' + rest + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>ARC-1 documentation moved to <a href="https://docs.arc-1-mcp.com/">docs.arc-1-mcp.com</a>.</p>
+</body>
+</html>
